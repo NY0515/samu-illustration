@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>サンプル</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <!-- Google Fonts の事前読み込み -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Google Fonts：Noto Sans JP（日本語本文用）と Playfair Display（英字見出し用） -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- スクロール進捗バー -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- ヘッダー -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <!-- サイトロゴ：鉛筆アイコン + テキスト -->
+      <a href="#" class="logo">
+        <span class="logo-icon">&#9998;</span> Samu
+      </a>
+      <!-- ナビゲーションリンク -->
+      <nav class="nav" id="nav">
+        <a href="#profile">Profile</a>
+        <a href="#works">Works</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#testimonials">Voice</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#flow">Flow</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <!-- ハンバーガーメニューボタン -->
+      <button class="menu-toggle" id="menuToggle" aria-label="メニュー">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ヒーローセクション -->
+  <section class="hero">
+    <!-- 背景 -->
+    <div class="hero-bg"></div>
+    <!-- 本文 -->
+    <div class="hero-content">
+      <p class="hero-sub">サブタイトル</p>
+      <h1 class="hero-title">ここに<br>いい感じの文章を書くよ</h1>
+      <p class="hero-desc">対応ジャンルの紹介とか？<br>おすきな言葉をどぞ</p>
+      <a href="#contact" class="btn">お問い合わせはこちら</a>
+    </div>
+    <!-- 装飾用：浮遊する円 -->
+    <div class="hero-decoration">
+      <div class="circle c1"></div> <!-- 大きい円 -->
+      <div class="circle c2"></div> <!-- 中くらいの円 -->
+      <div class="circle c3"></div> <!-- 小さい円 -->
+    </div>
+  </section>
+
+  <!-- プロフィール -->
+  <section id="profile" class="section profile">
+    <div class="container">
+      <div class="section-label">Profile</div>
+      <h2 class="section-title">イラストレーター<span class="accent">Samu</span></h2>
+      <!-- プロフィールグリッド -->
+      <div class="profile-grid">
+        <div class="profile-image">
+          <div class="profile-image-placeholder">
+            <span>&#128572;</span>
+          </div>
+        </div>
+        <div class="profile-text">
+          <p>
+            <strong>Samu</strong> だよん<br>対応ジャンル
+          </p>
+          <ul class="profile-tags">
+            <li>書籍装画</li>
+            <li>広告イラスト</li>
+            <li>キャラクターデザイン</li>
+            <li>Webイラスト</li>
+            <li>グッズデザイン</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品ギャラリー -->
+  <section id="works" class="section works">
+    <div class="container">
+      <div class="section-label">Works</div>
+      <h2 class="section-title">作品ギャラリー</h2>
+      <!-- 作品グリッド：3列レイアウト（タブレットで2列、スマホで1列に変化） -->
+      <div class="works-grid">
+        <!-- 作品カード：通常サイズ（1列分） -->
+        <div class="work-card">
+          <div class="work-thumb" style="background-color: #5a4e2a;">
+            <span class="work-emoji">&#127912;</span>
+          </div>
+          <div class="work-info">
+            <h3>作品1</h3>
+            <p>test</p>
+          </div>
+        </div>
+        <!-- 作品カード：大サイズ（2列分の幅で表示） -->
+        <div class="work-card large">
+          <div class="work-thumb" style="background-color: #5c5432;">
+            <span class="work-emoji">&#128444;</span> 
+          </div>
+          <div class="work-info">
+            <h3>作品2</h3>
+            <p>test</p>
+          </div>
+        </div>
+        <!-- 作品カード：通常サイズ -->
+        <div class="work-card">
+          <div class="work-thumb" style="background-color: #4e4a42;">
+            <span class="work-emoji">&#127752;</span>
+          </div>
+          <div class="work-info">
+            <h3>作品3</h3>
+            <p>test</p>
+          </div>
+        </div>
+        <!-- 作品カード：通常サイズ -->
+        <div class="work-card">
+          <div class="work-thumb" style="background-color: #4a4a4a;">
+            <span class="work-emoji">&#128187;</span>
+          </div>
+          <div class="work-info">
+            <h3>作品4</h3>
+            <p>test</p>
+          </div>
+        </div>
+        <!-- 作品カード：通常サイズ -->
+        <div class="work-card">
+          <div class="work-thumb" style="background-color: #55502a;">
+            <span class="work-emoji">&#127873;</span> <!-- 🎁 プレゼント絵文字 -->
+          </div>
+          <div class="work-info">
+            <h3>作品5</h3>
+            <p>test</p>
+          </div>
+        </div>
+        <!-- 作品カード：大サイズ（2列分の幅で表示） -->
+        <div class="work-card large">
+          <div class="work-thumb" style="background-color: #504b38;">
+            <span class="work-emoji">&#128214;</span> <!-- 📖 本絵文字 -->
+          </div>
+          <div class="work-info">
+            <h3>作品6</h3>
+            <p>test</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 実績 -->
+  <section id="achievements" class="section achievements">
+    <div class="container">
+      <div class="section-label">Achievements</div>
+      <h2 class="section-title">実績</h2>
+      <!-- 実績数値カード：4列グリッド（タブレットで2列） -->
+      <div class="achievements-grid">
+        <div class="achievement-card">
+          <div class="achievement-num">200<span>+</span></div>
+          <p>制作実績</p>
+        </div>
+        <div class="achievement-card">
+          <div class="achievement-num">50<span>+</span></div>
+          <p>取引企業数</p>
+        </div>
+        <div class="achievement-card">
+          <div class="achievement-num">8</div>
+          <p>年の経験</p>
+        </div>
+        <div class="achievement-card">
+          <div class="achievement-num">98<span>%</span></div>
+          <p>リピート率</p>
+        </div>
+      </div>
+      <!-- 取引先ロゴ一覧（実際のロゴ画像に差し替え可能） -->
+      <div class="achievements-logos">
+        <p class="achievements-logos-label">主な取引先</p>
+        <div class="logo-list">
+          <span class="client-logo">出版社A</span>
+          <span class="client-logo">広告代理店B</span>
+          <span class="client-logo">ゲーム会社C</span>
+          <span class="client-logo">IT企業D</span>
+          <span class="client-logo">カフェチェーンE</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- クライアントの声 -->
+  <section id="testimonials" class="section testimonials">
+    <div class="container">
+      <div class="section-label">Voice</div>
+      <h2 class="section-title">クライアントの声</h2>
+      <!-- 感想カード：3列グリッド（タブレット以下で1列） -->
+      <div class="testimonials-grid">
+        <!-- 感想カード 1 -->
+        <div class="testimonial-card">
+          <div class="testimonial-quote">&ldquo;</div>
+          <p class="testimonial-text">test</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">A</div>
+            <div>
+              <strong>**san</strong>
+              <span>イラスト</span>
+            </div>
+          </div>
+        </div>
+        <!-- 感想カード 2 -->
+        <div class="testimonial-card">
+          <div class="testimonial-quote">&ldquo;</div>
+          <p class="testimonial-text">test</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">B</div>
+            <div>
+              <strong>**san</strong>
+              <span>イラスト</span>
+            </div>
+          </div>
+        </div>
+        <!-- 感想カード 3 -->
+        <div class="testimonial-card">
+          <div class="testimonial-quote">&ldquo;</div>
+          <p class="testimonial-text">test</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">C</div>
+            <div>
+              <strong>**san</strong>
+              <span>イラスト</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 料金プラン -->
+  <section id="pricing" class="section pricing">
+    <div class="container">
+      <div class="section-label">Pricing</div>
+      <h2 class="section-title">料金プラン</h2>
+      <p class="pricing-note">※ 下記は目安です。内容・用途により変動します。お気軽にご相談ください。</p>
+      <!-- 料金カード：3列グリッド（タブレット以下で1列） -->
+      <div class="pricing-grid">
+        <!-- プラン1 -->
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h3>イラストカット</h3>
+            <div class="pricing-price">&yen;15,000<span>〜</span></div>
+          </div>
+          <ul class="pricing-features">
+            <li>SNSアイコン・ヘッダー</li>
+            <li>ブログ挿絵</li>
+            <li>シンプルなカットイラスト</li>
+            <li>納期：約5営業日</li>
+          </ul>
+        </div>
+
+        <!-- プラン2  ※黄色ボーダー＋光彩を適用 -->
+        <div class="pricing-card featured">
+          <!-- 「人気」バッジ -->
+          <div class="pricing-badge">人気</div>
+          <div class="pricing-header">
+            <h3>キャラクターデザイン</h3>
+            <div class="pricing-price">&yen;50,000<span>〜</span></div>
+          </div>
+          <ul class="pricing-features">
+            <li>オリジナルキャラクター</li>
+            <li>三面図・表情差分</li>
+            <li>商用利用OK</li>
+            <li>納期：約10営業日</li>
+          </ul>
+        </div>
+        <!-- プラン3 -->
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h3>書籍装画・広告</h3>
+            <div class="pricing-price">&yen;100,000<span>〜</span></div>
+          </div>
+          <ul class="pricing-features">
+            <li>書籍カバー・装画</li>
+            <li>広告メインビジュアル</li>
+            <li>高解像度納品</li>
+            <li>納期：約14営業日</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 依頼の流れ -->
+  <section id="flow" class="section flow">
+    <div class="container">
+      <div class="section-label">Flow</div>
+      <h2 class="section-title">依頼の流れ</h2>
+      <!-- フローステップ：4列グリッド（タブレットで2列、スマホで1列） -->
+      <div class="flow-steps">
+        <!-- ステップ1 -->
+        <div class="flow-step">
+          <div class="flow-num">01</div>
+          <h3>お問い合わせ</h3>
+          <p>フォームよりご連絡ください。内容をお伺いします。</p>
+        </div>
+        <!-- ステップ2 -->
+        <div class="flow-step">
+          <div class="flow-num">02</div>
+          <h3>ヒアリング・お見積り</h3>
+          <p>ご要望を詳しくお聞きし、料金と納期をご提案します。</p>
+        </div>
+        <!-- ステップ3 -->
+        <div class="flow-step">
+          <div class="flow-num">03</div>
+          <h3>ラフ制作</h3>
+          <p>構図やイメージのラフを作成し、確認いただきます。</p>
+        </div>
+        <!-- ステップ4 -->
+        <div class="flow-step">
+          <div class="flow-num">04</div>
+          <h3>本制作・納品</h3>
+          <p>修正対応後、完成データを納品いたします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section faq">
+    <div class="container">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">よくあるご質問</h2>
+      <!-- FAQ一覧 -->
+      <div class="faq-list">
+        <!-- Q1 -->
+        <details class="faq-item">
+          <summary>納期はどれくらいですか？</summary>
+          <div class="faq-answer">内容や規模によりますが、シンプルなカットイラストで5営業日、キャラクターデザインで10営業日、書籍装画で2〜3週間が目安です。お急ぎの場合はご相談ください。</div>
+        </details>
+        <!-- Q2 -->
+        <details class="faq-item">
+          <summary>修正は何回まで対応してもらえますか？</summary>
+          <div class="faq-answer">ラフ段階で2回、本制作後に1回の修正を基本料金内で承っています。大幅な方向転換の場合は追加費用が発生する場合があります。</div>
+        </details>
+        <!-- Q3 -->
+        <details class="faq-item">
+          <summary>商用利用は可能ですか？</summary>
+          <div class="faq-answer">はい、基本的にすべてのプランで商用利用が可能です。二次利用や独占利用権が必要な場合は、別途ご相談ください。</div>
+        </details>
+        <!-- Q4 -->
+        <details class="faq-item">
+          <summary>個人の依頼でも大丈夫ですか？</summary>
+          <div class="faq-answer">もちろんです！個人のお客様からのご依頼も大歓迎です。SNSアイコンやプレゼント用イラストなどもお気軽にご相談ください。</div>
+        </details>
+        <!-- Q5 -->
+        <details class="faq-item">
+          <summary>支払い方法は何がありますか？</summary>
+          <div class="faq-answer">銀行振込を基本としています。着手金として50%を前払い、納品後に残額をお支払いいただく形です。</div>
+        </details>
+        <!-- Q6 -->
+        <details class="faq-item">
+          <summary>データの納品形式を教えてください。</summary>
+          <div class="faq-answer">PNG・JPG・PSD（レイヤー分け）での納品が基本です。AI形式やSVGなど、ご要望があれば対応いたします。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- お問い合わせ -->
+  <section id="contact" class="section contact">
+    <div class="container">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">お問い合わせ</h2>
+      <p class="contact-desc">お仕事のご依頼・ご相談はお気軽にどうぞ。<br>通常2営業日以内にお返事いたします。</p>
+      <!-- Google Forms 埋め込み
+           src の「YOUR_FORM_ID」を自分のフォームIDに変更すること -->
+      <div class="gform-wrapper">
+        <iframe
+          src="https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform?embedded=true"
+          class="gform-iframe"
+          title="お問い合わせフォーム"
+          frameborder="0"
+          marginheight="0"
+          marginwidth="0"
+          loading="lazy"
+        >読み込んでいます…</iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <!-- フッターロゴ -->
+      <div class="footer-logo">
+        <span class="logo-icon">&#9998;</span> Samu
+      </div>
+      <!-- SNSリンク -->
+      <div class="footer-links">
+        <!-- X -->
+        <a href="#" class="footer-social">
+          <span>X</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <!-- Instagram -->
+        <a href="#" class="footer-social">
+          <span>Instagram</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.054 1.97.24 2.43.403a4.088 4.088 0 011.523.99 4.088 4.088 0 01.99 1.524c.163.46.35 1.26.403 2.43.058 1.265.07 1.645.07 4.849s-.012 3.584-.07 4.85c-.054 1.17-.24 1.97-.403 2.43a4.088 4.088 0 01-.99 1.523 4.088 4.088 0 01-1.524.99c-.46.163-1.26.35-2.43.403-1.265.058-1.645.07-4.849.07s-3.584-.012-4.85-.07c-1.17-.054-1.97-.24-2.43-.403a4.088 4.088 0 01-1.523-.99 4.088 4.088 0 01-.99-1.524c-.163-.46-.35-1.26-.403-2.43C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.054-1.17.24-1.97.403-2.43a4.088 4.088 0 01.99-1.523A4.088 4.088 0 015.15 2.207c.46-.163 1.26-.35 2.43-.403C8.845 2.175 9.225 2.163 12 2.163zm0-2.163C8.741 0 8.333.014 7.053.072 5.775.13 4.902.333 4.14.63a6.21 6.21 0 00-2.245 1.462A6.21 6.21 0 00.432 4.337C.136 5.1-.068 5.973-.126 7.25-.184 8.53-.198 8.939-.198 12.198s.014 3.668.072 4.948c.058 1.277.261 2.15.558 2.913a6.21 6.21 0 001.462 2.245 6.21 6.21 0 002.245 1.462c.763.297 1.636.5 2.913.558C8.33 24.384 8.739 24.398 12 24.398s3.668-.014 4.948-.072c1.277-.058 2.15-.261 2.913-.558a6.21 6.21 0 002.245-1.462 6.21 6.21 0 001.462-2.245c.297-.763.5-1.636.558-2.913.058-1.28.072-1.689.072-4.948s-.014-3.668-.072-4.948c-.058-1.277-.261-2.15-.558-2.913a6.21 6.21 0 00-1.462-2.245A6.21 6.21 0 0019.861.432C19.1.136 18.227-.068 16.95-.126 15.67-.184 15.261-.198 12-.198zM12 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a3.999 3.999 0 110-7.998 3.999 3.999 0 010 7.998zm6.406-10.845a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z"/></svg>
+        </a>
+      </div>
+      <!-- 著作権表示 -->
+      <p class="footer-copy">&copy; 2026 Samu Illustration. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ページトップへ戻るボタン -->
+  <button class="scroll-top" id="scrollTop" aria-label="トップへ戻る">&#9650;</button>
+</body>
+</html>
