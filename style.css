@@ -1,11 +1,16 @@
-/* 共通ルール */
+/* ===========================================
+   共通ルール
+   =========================================== */
 *, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* カスタムプロパティ (CSS変数) */
+
+/* ===========================================
+   カスタムプロパティ (CSS変数)
+   =========================================== */
 :root {
   /* --- 黄色系 --- */
   --yellow: #f5c542;
@@ -60,7 +65,9 @@ img { max-width: 100%; display: block; }
 }
 
 
-/* スクロール進捗バー */
+/* ===========================================
+   プログレスバー
+   =========================================== */
 .progress-bar {
   position: fixed; /* 画面上部に固定 */
   top: 0;
@@ -75,64 +82,60 @@ img { max-width: 100%; display: block; }
 
 
 /* ===========================================
-   3-B. トップへ戻るボタン
-   画面右下に固定表示される丸い黄色ボタン。
-   初期状態は非表示で、400px以上スクロール後に
-   JSが「visible」クラスを付けてフェードイン表示する。
+   トップへ戻るボタン
    =========================================== */
 .scroll-top {
-  position: fixed;
+  position: fixed;    /* 固定配置 */
   bottom: 32px;
   right: 32px;
   width: 48px;
   height: 48px;
-  border-radius: 50%;           /* 丸型にする */
+  border-radius: 50%; /* 完全な円形 */
   background: var(--yellow);
   color: var(--grey-900);
   border: none;
   font-size: 1rem;
   cursor: pointer;
   z-index: 150;
-
-  /* --- 初期状態：非表示 --- */
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(16px);  /* 少し下にずらしておく */
-
+  /* --- 初期状態 --- */
+  opacity: 0;                  /* 透明化 */
+  visibility: hidden;          /* 非表示 (クリック不可) */ 
+  transform: translateY(16px); /* 少し下にずらしておく */
   /* フェードイン/アウトのアニメーション設定 */
-  transition: opacity var(--transition), visibility var(--transition), transform var(--transition), background var(--transition);
-  box-shadow: 0 4px 16px rgba(0,0,0,.3);
+  transition: 
+    opacity var(--transition),
+    visibility var(--transition), 
+    transform var(--transition), 
+    background var(--transition);
+    box-shadow: 0 4px 16px rgba(0,0,0,.3);
 }
 
-/* 表示状態（JSが「visible」クラスを付与したとき） */
+/* 表示状態 */
 .scroll-top.visible {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);     /* 元の位置に戻す */
+  opacity: 1;               /* 透明化解除 */
+  visibility: visible;      /* 表示 (クリック可能) */
+  transform: translateY(0); /* 元の位置に戻す */
 }
 
-/* ホバー時：色を明るくし、少し上に浮かせる */
+/* ホバー時 */
 .scroll-top:hover {
   background: var(--yellow-light);
-  transform: translateY(-2px);
+  transform: translateY(-2px);     /* 少し浮かせる */
 }
 
 
 /* ===========================================
-   3-C. ヘッダー（固定ナビゲーション）
-   ページ上部に固定表示。スクロールしても常に表示される。
-   半透明背景＋ブラー（すりガラス効果）で背後のコンテンツがぼける。
-   top: 3px は進捗バー（3px高さ）の直下に配置するため。
+   ヘッダー
    =========================================== */
 .header {
   position: fixed;
-  top: 3px;              /* プログレスバーの下に配置 */
+  top: 3px;     /* プログレスバーの下に配置 */
   left: 0;
   width: 100%;
-  z-index: 100;          /* 他のコンテンツより前面に表示 */
-  background: rgba(43, 43, 43, .95);  /* 半透明の暗いグレー背景 */
-  backdrop-filter: blur(12px);         /* すりガラス効果 */
-  border-bottom: 1px solid rgba(245,197,66,.1);  /* 黄色の薄いボーダー */
+  z-index: 100; /* 他のコンテンツより前面に表示 */
+  background: rgba(43, 43, 43, .95);
+  backdrop-filter: blur(12px); /* ぼかし */
+  border-bottom: 1px solid rgba(245,197,66,.1);  /* 境界線 */
 }
 
 /* ヘッダー内部：ロゴとナビを横並びにする */
@@ -140,13 +143,14 @@ img { max-width: 100%; display: block; }
   max-width: 1100px;
   margin: 0 auto;
   padding: 0 24px;
-  height: 64px;                         /* ヘッダーの高さ */
-  display: flex;
-  align-items: center;                  /* 縦方向中央揃え */
-  justify-content: space-between;       /* ロゴ（左）とナビ（右）を両端配置 */
+  height: 64px;        /* ヘッダーの高さを固定 */
+  display: flex;       /* 子要素を横並びに設定 */
+  align-items: center; /* 子要素を上下中央揃え */
+  /* 子要素を両端に配置 (左：ロゴ、右：ナビゲーション) */
+  justify-content: space-between;
 }
 
-/* サイトロゴ：Playfair Displayフォント + 黄色 */
+/* サイトロゴ */
 .logo {
   font-family: 'Playfair Display', serif;
   font-size: 1.5rem;
@@ -154,15 +158,15 @@ img { max-width: 100%; display: block; }
   color: var(--yellow);
   display: flex;
   align-items: center;
-  gap: 6px;              /* アイコンとテキストの間隔 */
+  gap: 6px; /* アイコンとテキストの間隔 */
 }
 
 .logo-icon { font-size: 1.2rem; }
 
-/* ナビゲーションリンク：横並び */
+/* ナビゲーションリンク */
 .nav {
   display: flex;
-  gap: 24px;             /* リンク間の間隔 */
+  gap: 24px;
 }
 
 /* 各ナビリンクのスタイル */
@@ -170,21 +174,22 @@ img { max-width: 100%; display: block; }
   color: var(--grey-400);
   font-size: .82rem;
   font-weight: 400;
-  letter-spacing: .04em;
+  letter-spacing: .04em; /* 文字間を広げる */
   transition: color var(--transition);
   position: relative;    /* ::after疑似要素の基準位置 */
 }
 
-/* ナビリンクの下線（ホバー時に左から伸びるアニメーション） */
+/* ナビリンクの下線 */
 .nav a::after {
-  content: '';
-  position: absolute;
+  content: '';        /* afterを使うために必要 */
+  position: absolute; /* 親要素(.nav a)を基準位置に設定 */
   left: 0;
   bottom: -4px;
-  width: 0;              /* 初期幅0（見えない） */
+  width: 0;           /* 初期幅は0 */
   height: 2px;
   background: var(--yellow);
-  transition: width var(--transition);  /* 幅の変化をアニメーション */
+  /* 幅が変化した際のアニメーション設定 */
+  transition: width var(--transition);
 }
 
 /* ホバー時：テキスト色を黄色に変え、下線を100%に伸ばす */
@@ -193,103 +198,100 @@ img { max-width: 100%; display: block; }
 
 
 /* ===========================================
-   3-D. ハンバーガーメニューボタン
-   タブレット以下（900px以下）で表示される3本線ボタン。
-   クリックするとJSが「active」クラスを付与し、
-   3本線が×印に変形するアニメーションが再生される。
+   ハンバーガーメニューボタン
    =========================================== */
 .menu-toggle {
-  display: none;           /* PC表示では非表示（900px以下で表示） */
-  flex-direction: column;
-  gap: 5px;                /* 3本線の間隔 */
+  display: none;          /* PC表示では非表示（900px以下で表示） */
+  flex-direction: column; /* 子要素を縦並びに設定 */
+  gap: 5px;               /* 3本線の間隔 */
   background: none;
   border: none;
   cursor: pointer;
   padding: 4px;
-  z-index: 110;            /* フルスクリーンメニューより前面 */
+  z-index: 110;           /* フルスクリーンメニューより前面 */
 }
 
-/* ハンバーガーの各線（3本） */
+/* ハンバーガーメニューの3本線 */
 .menu-toggle span {
+  /* インライン要素(横並び)からblock要素(縦並び)に変更 */
   display: block;
+  /* 幅、高さ、色、形状、アニメーション設定 */
   width: 24px;
   height: 2px;
   background: var(--grey-300);
   border-radius: 2px;
-  transition: var(--transition);  /* 変形アニメーション */
+  transition: var(--transition);
 }
 
-/* ×印への変形アニメーション（activeクラス時） */
-/* 1本目の線：右下に45度回転 */
+/* ハンバーガーメニュー押下時 */
+/* 1本目 */
 .menu-toggle.active span:nth-child(1) {
-  transform: rotate(45deg) translate(5px, 5px);
+  transform: rotate(45deg) translate(5px, 5px); /* 右下に45度回転 */
 }
-
-/* 2本目の線（中央）：非表示にする */
+/* 2本目 */
 .menu-toggle.active span:nth-child(2) {
-  opacity: 0;
+  opacity: 0; /* 非表示 */
 }
-
-/* 3本目の線：右上に-45度回転 */
+/* 3本目の線 */
 .menu-toggle.active span:nth-child(3) {
-  transform: rotate(-45deg) translate(5px, -5px);
+  transform: rotate(-45deg) translate(5px, -5px); /* 右上に-45度回転 */
 }
 
 
 /* ===========================================
-   4. ヒーローセクション
-   ページ最初に画面全体（100vh）で表示されるメインビジュアル。
-   背景グラデーション＋装飾の浮遊円＋キャッチコピーで構成。
+   ヒーローセクション
    =========================================== */
 .hero {
   position: relative;
-  min-height: 100vh;      /* 画面と同じ高さ（最小） */
+  min-height: 100vh;      /* 画面全体に表示 */
   display: flex;
   align-items: center;    /* 縦方向中央揃え */
-  overflow: hidden;        /* 装飾がはみ出さないようにする */
+  overflow: hidden;       /* 装飾がはみ出さないようにする */
 }
 
-/* ヒーロー背景：斜めのグラデーション（左上が暖色、右下がグレー） */
+/* 背景 */
 .hero-bg {
   position: absolute;
-  inset: 0;               /* 上下左右0 = 親要素いっぱいに広げる */
+  inset: 0; /* 親要素いっぱいに広げる */
   background: linear-gradient(145deg, #4a4030 0%, #3a3528 30%, var(--grey-100) 60%, var(--grey-100) 100%);
   z-index: 0;
 }
 
-/* ヒーロー背景の上に重ねる放射状グラデーション（光の演出） */
+/* 背景の上に重ねる放射状グラデーション */
 .hero-bg::after {
   content: '';
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 20% 50%, rgba(245,197,66,.12) 0%, transparent 60%),   /* 左中央に黄色い光 */
-    radial-gradient(ellipse at 80% 20%, rgba(255,230,128,.08) 0%, transparent 50%);  /* 右上に淡い光 */
+    /* 左中央に黄色い光 */
+    radial-gradient(ellipse at 20% 50%, rgba(245,197,66,.12) 0%, transparent 60%),
+    /* 右上に淡い光 */
+    radial-gradient(ellipse at 80% 20%, rgba(255,230,128,.08) 0%, transparent 50%);
 }
 
-/* ヒーローコンテンツ：テキストとボタンの配置 */
+/* ヒーローコンテンツ */
 .hero-content {
   position: relative;
-  z-index: 2;              /* 背景・装飾より前面に表示 */
+  z-index: 2; /* 背景・装飾より前面に表示 */
   max-width: 1100px;
   margin: 0 auto;
-  padding: 120px 24px 80px;  /* 上部にヘッダー分の余白 */
+  padding: 120px 24px 80px;
 }
 
-/* サブタイトル：「Freelance Illustrator」 */
+/* サブタイトル */
 .hero-sub {
   font-size: .85rem;
-  letter-spacing: .2em;     /* 文字間を広めに（英字の高級感） */
-  text-transform: uppercase; /* 大文字に変換 */
+  letter-spacing: .2em;
   color: var(--yellow);
   margin-bottom: 16px;
   font-weight: 400;
 }
 
-/* メインタイトル：「想いをカタチにする。」 */
+/* メインタイトル */
 .hero-title {
   font-family: 'Playfair Display', 'Noto Sans JP', serif;
-  font-size: clamp(2.8rem, 7vw, 5rem); /* 画面幅に応じてサイズ変化（最小2.8rem〜最大5rem） */
+  /* 画面幅に応じてサイズ変化（最小2.8rem〜最大5rem） */
+  font-size: clamp(2.8rem, 7vw, 5rem);
   font-weight: 700;
   line-height: 1.2;
   color: #f0f0f0;
@@ -300,12 +302,12 @@ img { max-width: 100%; display: block; }
 .hero-desc {
   font-size: 1.05rem;
   color: var(--grey-400);
-  max-width: 480px;        /* テキストの最大幅を制限して読みやすく */
+  max-width: 480px;
   margin-bottom: 40px;
   line-height: 1.9;
 }
 
-/* CTAボタン（お仕事のご相談） */
+/* お問い合わせボタン */
 .btn {
   display: inline-block;
   padding: 16px 36px;
@@ -313,7 +315,7 @@ img { max-width: 100%; display: block; }
   color: var(--grey-900);
   font-size: .95rem;
   font-weight: 700;
-  border-radius: 50px;    /* 完全な角丸（カプセル型） */
+  border-radius: 50px;
   border: none;
   cursor: pointer;
   transition: all var(--transition);
@@ -328,95 +330,104 @@ img { max-width: 100%; display: block; }
 }
 
 /* --- 装飾用の浮遊する円 --- */
-/* 円を格納するコンテナ（画面右半分に配置） */
+/* 円を格納するコンテナ */
 .hero-decoration {
   position: absolute;
-  top: 0; right: 0;
-  width: 50%; height: 100%;
-  z-index: 1;
-  pointer-events: none;   /* クリックを透過させる（下のコンテンツをクリック可能にする） */
+  top: 0;
+  right: 0;
+  width: 50%;           /* 親の半分の幅 */
+  height: 100%;
+  z-index: 1;           /* 背景より前に配置 */
+  pointer-events: none; /* クリック判定無効 */
 }
 
 /* 円の共通スタイル */
-.circle { position: absolute; border-radius: 50%; }
+.circle { 
+  position: absolute;
+  border-radius: 50%;
+}
 
-/* 大きい円（400px）：右上に配置、8秒周期で浮遊 */
+/* 大きい円 右上に配置、8秒周期で浮遊 */
 .c1 {
-  width: 400px; height: 400px;
-  top: 10%; right: -5%;
-  background: rgba(245, 197, 66, .08);  /* 薄い黄色 */
+  width: 400px;
+  height: 400px;
+  top: 10%;
+  right: -5%;
+  background: rgba(245, 197, 66, .08);
+  /* アニメーション設定 */
+  /* 8秒間隔でゆっくり動く (無限ループ) */
   animation: float 8s ease-in-out infinite;
 }
 
-/* 中くらいの円（250px）：右下に配置、6秒周期で浮遊（1秒遅延） */
+/* 中くらいの円 */
 .c2 {
-  width: 250px; height: 250px;
-  top: 55%; right: 15%;
+  width: 250px;
+  height: 250px;
+  top: 55%;
+  right: 15%;
   background: rgba(245, 197, 66, .05);
+  /* アニメーション設定 */
+  /* 画面表示1秒後から、6秒間隔でゆっくり動く (無限ループ) */
   animation: float 6s ease-in-out infinite 1s;
 }
 
-/* 小さい円（120px）：右中央に配置、5秒周期で浮遊（2秒遅延） */
+/* 小さい円 */
 .c3 {
   width: 120px; height: 120px;
   top: 25%; right: 30%;
   background: rgba(245, 197, 66, .1);
+  /* アニメーション設定 */
+  /* 画面表示2秒後から、5秒間隔でゆっくり動く (無限ループ) */
   animation: float 5s ease-in-out infinite 2s;
 }
 
 /* 浮遊アニメーション：20px上下にゆっくり動く */
 @keyframes float {
+  /* floatに設定した時間の最初と最後 */
   0%, 100% { transform: translateY(0); }
+  /* floatに設定した時間の50%経過時点 */
   50% { transform: translateY(-20px); }
 }
 
 
 /* ===========================================
-   5. 各セクション共通スタイル
-   すべてのセクションで共通して使われる余白、
-   ラベル、見出しのスタイル。
+   各セクション共通スタイル
    =========================================== */
 
 /* セクション共通の上下余白 */
 .section { padding: 100px 0; }
 
-/* セクションラベル：英語の小さなラベル（「Profile」「Works」など） */
+/* セクションラベル */
 .section-label {
   font-size: .75rem;
   letter-spacing: .25em;
-  text-transform: uppercase;
+  text-transform: uppercase; /* 大文字に変換 */
   color: var(--yellow);
   font-weight: 700;
   margin-bottom: 8px;
 }
 
-/* セクション見出し：日本語のメイン見出し */
+/* セクションタイトル */
 .section-title {
-  font-size: clamp(1.8rem, 4vw, 2.4rem);  /* レスポンシブなサイズ */
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
   font-weight: 700;
   line-height: 1.4;
   margin-bottom: 48px;
   color: #f0f0f0;
 }
 
-/* アクセントカラー（見出し内の黄色テキスト用） */
-.accent { color: var(--yellow); }
-
-
 /* ===========================================
-   6-A. Profile セクション
-   左にプロフィール画像、右に自己紹介文の2カラムレイアウト。
+   Profile セクション：プロフィール
    =========================================== */
-
-/* 背景色を交互にする（視覚的にセクションを区別するため） */
 .profile { background: var(--grey-800); }
 
-/* 2カラムグリッド：画像（280px固定幅）とテキスト（残りの幅） */
+/* 2カラムグリッド */
 .profile-grid {
-  display: grid;
+  display: grid; /* 子要素にグリッドレイアウトを適用 */
+  /* 2列：左(画像)は280px固定、右(テキスト)は残り全部 */
   grid-template-columns: 280px 1fr;
   gap: 48px;
-  align-items: start;     /* 上揃え */
+  align-items: start; /* 子要素を上揃え */
 }
 
 /* プロフィール画像のプレースホルダー（実際の画像に差し替え可能） */
@@ -438,12 +449,12 @@ img { max-width: 100%; display: block; }
   color: var(--grey-400);
 }
 
-/* スキルタグのコンテナ（横並び・折り返しあり） */
+/* スキルタグのコンテナ */
 .profile-tags {
-  display: flex;
-  flex-wrap: wrap;
+  display: flex;    /* 子要素に横並びを適用 */
+  flex-wrap: wrap;  /* 横に入りきらない場合は折り返し */
   gap: 8px;
-  list-style: none;
+  list-style: none; /* ul要素の黒丸を削除 */
   margin-top: 24px;
 }
 
@@ -459,32 +470,31 @@ img { max-width: 100%; display: block; }
 
 
 /* ===========================================
-   6-B. Works セクション（作品ギャラリー）
-   3列のグリッドで作品カードを配置。
-   「large」クラスのカードは2列分の幅を使う。
+   Works セクション：作品一覧
    =========================================== */
 .works { background: var(--grey-900); }
 
-/* 作品グリッド：3列均等 */
+/* 作品グリッド */
 .works-grid {
   display: grid;
+  /* 3列均等 */
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 
-/* 作品カード：角丸＋影付き、ホバーで浮き上がる */
+/* 作品カード */
 .work-card {
   border-radius: var(--radius);
-  overflow: hidden;
+  overflow: hidden; /* はみ出した分は非表示 */
   background: var(--grey-800);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow); /* 影をつける */
   transition: transform var(--transition), box-shadow var(--transition);
 }
 
-/* ホバー時：カードが6px上に浮き、影が大きくなる */
+/* ホバー時 */
 .work-card:hover {
   transform: translateY(-6px);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-lg); /* 影がおおきくなる */
 }
 
 /* 大きいカード：2列分の幅を占める */
@@ -529,30 +539,29 @@ img { max-width: 100%; display: block; }
 
 
 /* ===========================================
-   6-C. Achievements セクション（実績）
-   数値を大きく表示するカード（4列）と、
-   取引先ロゴの一覧を表示。
+   Achievements セクション：実績
    =========================================== */
 .achievements { background: var(--grey-800); }
 
-/* 実績カードグリッド：4列均等 */
+/* 実績カードグリッド */
 .achievements-grid {
   display: grid;
+  /* 4列均等 */
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
   margin-bottom: 48px;
 }
 
-/* 各実績カード（中央寄せ、ボーダー付き） */
+/* 各実績カード */
 .achievement-card {
-  text-align: center;
+  text-align: center; /* 中央寄せ */
   padding: 32px 16px;
   background: var(--grey-700);
   border-radius: var(--radius);
-  border: 1px solid var(--grey-200);
+  border: 1px solid var(--grey-200); /* 枠線色 */
 }
 
-/* 実績の数値（大きなフォントで目立たせる） */
+/* 実績の数値 */
 .achievement-num {
   font-family: 'Playfair Display', serif;
   font-size: 3rem;
@@ -562,7 +571,7 @@ img { max-width: 100%; display: block; }
   margin-bottom: 8px;
 }
 
-/* 数値の単位部分（「+」「%」をやや小さく濃い黄色に） */
+/* 数値の単位部分 */
 .achievement-num span {
   font-size: 1.5rem;
   color: var(--yellow-dark);
@@ -595,7 +604,7 @@ img { max-width: 100%; display: block; }
   gap: 16px;
 }
 
-/* 各取引先ロゴ（プレースホルダー） */
+/* 各取引先ロゴ */
 .client-logo {
   padding: 10px 24px;
   background: var(--grey-700);
@@ -608,21 +617,19 @@ img { max-width: 100%; display: block; }
 
 
 /* ===========================================
-   6-D. Testimonials セクション（クライアントの声）
-   3列のカード形式で感想を表示。
-   装飾的な引用符、コメント本文、投稿者情報を含む。
+   Voice セクション：クライアントの声
    =========================================== */
-.testimonials { background: var(--grey-900); }
+.voice { background: var(--grey-900); }
 
-/* 感想カードグリッド：3列均等 */
-.testimonials-grid {
+/* 感想カードグリッド */
+.voice-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, 1fr); /* 3列均等 */
   gap: 24px;
 }
 
 /* 感想カード本体 */
-.testimonial-card {
+.voice-card {
   padding: 32px;
   background: var(--grey-800);
   border-radius: var(--radius);
@@ -632,23 +639,23 @@ img { max-width: 100%; display: block; }
 }
 
 /* ホバー時：ボーダーが黄色になり、少し浮き上がる */
-.testimonial-card:hover {
+.voice-card:hover {
   border-color: var(--yellow);
   transform: translateY(-4px);
 }
 
 /* 装飾用の大きな引用符「"」 */
-.testimonial-quote {
+.voice-quote {
   font-family: 'Playfair Display', serif;
   font-size: 3rem;
   color: var(--yellow);
   line-height: 1;
   margin-bottom: 8px;
-  opacity: .5;             /* 半透明で装飾的に */
+  opacity: .5; /* 半透明 */
 }
 
 /* コメント本文 */
-.testimonial-text {
+.voice-text {
   font-size: .9rem;
   color: var(--grey-300);
   line-height: 1.8;
@@ -656,14 +663,14 @@ img { max-width: 100%; display: block; }
 }
 
 /* 投稿者情報コンテナ（アバター＋テキスト横並び） */
-.testimonial-author {
+.voice-author {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
 /* 投稿者アバター（イニシャルの丸いバッジ） */
-.testimonial-avatar {
+.voice-avatar {
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -674,27 +681,25 @@ img { max-width: 100%; display: block; }
   justify-content: center;
   font-weight: 700;
   font-size: .85rem;
-  flex-shrink: 0;          /* 縮まないようにする */
+  flex-shrink: 0;  /* 縮まないようにする */
 }
 
 /* 投稿者名 */
-.testimonial-author strong {
+.voice-author strong {
   display: block;
   font-size: .85rem;
   color: #f0f0f0;
 }
 
 /* 依頼内容のラベル */
-.testimonial-author span {
+.voice-author span {
   font-size: .75rem;
   color: var(--grey-600);
 }
 
 
 /* ===========================================
-   6-E. Pricing セクション（料金プラン）
-   3つの料金カードを横並びに表示。
-   中央の「featured」カードは黄色ボーダー＋バッジで目立たせる。
+   Pricing セクション：料金プラン
    =========================================== */
 .pricing { background: var(--grey-800); }
 
@@ -702,14 +707,14 @@ img { max-width: 100%; display: block; }
 .pricing-note {
   font-size: .85rem;
   color: var(--grey-600);
-  margin-top: -32px;        /* セクションタイトルとの間隔を縮める */
+  margin-top: -32px; /* セクションタイトルとの間隔を縮める */
   margin-bottom: 40px;
 }
 
-/* 料金カードグリッド：3列均等 */
+/* 料金カードグリッド */
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, 1fr); /* 3列均等 */
   gap: 24px;
 }
 
@@ -720,7 +725,7 @@ img { max-width: 100%; display: block; }
   border-radius: var(--radius);
   border: 1px solid var(--grey-200);
   transition: all var(--transition);
-  position: relative;       /* バッジの絶対配置の基準 */
+  position: relative; /* バッジの絶対配置の基準 */
 }
 
 /* ホバー時：浮き上がり＋ボーダーに黄色のアクセント */
@@ -766,7 +771,7 @@ img { max-width: 100%; display: block; }
   margin-bottom: 12px;
 }
 
-/* プラン価格（大きな黄色フォント） */
+/* プラン価格 */
 .pricing-price {
   font-family: 'Playfair Display', serif;
   font-size: 2.2rem;
@@ -780,22 +785,22 @@ img { max-width: 100%; display: block; }
   color: var(--grey-600);
 }
 
-/* サービス内容リスト（箇条書きなし） */
+/* サービス内容リスト */
 .pricing-features {
-  list-style: none;
+  list-style: none; /* 黒丸を削除 */
 }
 
-/* 各サービス項目：チェックマーク付き */
+/* 各サービス項目 */
 .pricing-features li {
   padding: 8px 0;
   font-size: .88rem;
   color: var(--grey-400);
   border-bottom: 1px solid rgba(74,74,74,.5);  /* 薄い区切り線 */
   position: relative;
-  padding-left: 20px;     /* チェックマーク分のスペース確保 */
+  padding-left: 20px; /* チェックマーク分のスペース */
 }
 
-/* チェックマーク「✓」を疑似要素で表示 */
+/* チェックマーク */
 .pricing-features li::before {
   content: '✓';
   position: absolute;
@@ -812,22 +817,17 @@ img { max-width: 100%; display: block; }
 
 
 /* ===========================================
-   6-F. Flow セクション（依頼の流れ）
-   4ステップのフローをカード形式で横並び表示。
+   Flow セクション：依頼の流れ
    =========================================== */
 .flow {
   background: var(--grey-900);
   color: var(--grey-400);
 }
 
-/* セクション固有のラベル・タイトル色を上書き */
-.flow .section-label { color: var(--yellow); }
-.flow .section-title { color: #f0f0f0; }
-
-/* フローステップグリッド：4列均等 */
+/* フローステップグリッド */
 .flow-steps {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, 1fr); /* 4列均等 */
   gap: 24px;
 }
 
@@ -843,7 +843,7 @@ img { max-width: 100%; display: block; }
 /* ホバー時：ボーダーが黄色に変化 */
 .flow-step:hover { border-color: var(--yellow); }
 
-/* ステップ番号（01, 02...の大きな数字） */
+/* ステップ番号 */
 .flow-num {
   font-family: 'Playfair Display', serif;
   font-size: 2.2rem;
@@ -868,10 +868,7 @@ img { max-width: 100%; display: block; }
 
 
 /* ===========================================
-   6-G. FAQ セクション（よくあるご質問）
-   <details> + <summary> タグを使ったアコーディオン。
-   JSなしでクリック開閉できるHTML標準の仕組み。
-   summary::after で「+」と「−」を切り替える。
+   FAQ セクション：よくあるご質問
    =========================================== */
 .faq { background: var(--grey-800); }
 
@@ -892,14 +889,15 @@ img { max-width: 100%; display: block; }
   font-weight: 700;
   color: #f0f0f0;
   cursor: pointer;
-  list-style: none;          /* デフォルトの▶マーカーを非表示 */
-  display: flex;
-  align-items: center;
-  justify-content: space-between;  /* テキスト（左）と+アイコン（右） */
+  list-style: none;    /* summaryのデフォルトマーカーを非表示 */
+  display: flex;       /* 横並び */
+  align-items: center; /* 質問文と"+"を上下中央に揃える */
+  justify-content: space-between; /* 左右に要素を離して配置 */
   transition: color var(--transition);
 }
 
-/* Chromeのデフォルト三角マーカーを非表示にする */
+/* Chromeのデフォルト三角マーカーを非表示 */
+/* list-styleで非表示にしているが念のため */
 .faq-item summary::-webkit-details-marker { display: none; }
 
 /* 「+」アイコン（閉じている状態） */
@@ -918,7 +916,7 @@ img { max-width: 100%; display: block; }
   content: '−';
 }
 
-/* ホバー時：質問テキストが黄色に */
+/* ホバー時：質問テキストを黄色に変更 */
 .faq-item summary:hover { color: var(--yellow); }
 
 /* 回答テキスト */
@@ -931,8 +929,7 @@ img { max-width: 100%; display: block; }
 
 
 /* ===========================================
-   6-H. Contact セクション（お問い合わせ）
-   Google Forms を iframe で埋め込んで表示。
+   Contact セクション：お問い合わせ
    =========================================== */
 .contact { background: var(--grey-900); }
 
@@ -943,38 +940,37 @@ img { max-width: 100%; display: block; }
   margin-bottom: 40px;
 }
 
-/* Google Forms iframe のラッパー（角丸＋影） */
+/* Google Forms iframe ラッパー（角丸＋影） */
 .gform-wrapper {
   max-width: 720px;
   background: var(--grey-700);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  overflow: hidden;         /* iframe の角を丸くするために必要 */
+  overflow: hidden; /* iframe の角を丸くするために必要 */
 }
 
 /* Google Forms iframe 本体 */
 .gform-iframe {
   width: 100%;
-  min-height: 900px;        /* フォーム全体が見えるような高さ */
+  min-height: 500px;
   border: none;
   display: block;
 }
 
 
 /* ===========================================
-   7. フッター
-   サイト最下部。ロゴ、SNSリンク、著作権表示を縦に中央寄せ。
+   フッター
    =========================================== */
 .footer {
-  background: #2b2b2b;     /* 最も暗い背景 */
+  background: #2b2b2b;
   padding: 48px 0;
-  border-top: 1px solid rgba(245,197,66,.1);  /* 黄色の薄いボーダー */
+  border-top: 1px solid rgba(245,197,66,.1); /* 黄色の薄いボーダー */
 }
 
 /* フッター内部レイアウト（縦並び・中央寄せ） */
 .footer-inner {
-  display: flex;
-  flex-direction: column;
+  display: flex;          /* 横並び (デフォルト) */
+  flex-direction: column; /* 縦並びに変更 */
   align-items: center;
   gap: 20px;
   text-align: center;
@@ -1011,7 +1007,7 @@ img { max-width: 100%; display: block; }
   transition: opacity var(--transition);
 }
 
-/* ホバー時：テキストが黄色に、アイコンが不透明に */
+/* ホバー時：テキストを黄色＆アイコンが不透明に変更 */
 .footer-social:hover { color: var(--yellow); }
 .footer-social:hover svg { opacity: 1; }
 
@@ -1023,10 +1019,7 @@ img { max-width: 100%; display: block; }
 
 
 /* ===========================================
-   8. スクロールアニメーション（フェードイン）
-   IntersectionObserver（JS）が要素の表示を検知して
-   「visible」クラスを付与。opacity と transform で
-   下からフワッと現れるアニメーションを実現。
+   スクロールアニメーション
    =========================================== */
 
 /* 初期状態：非表示（透明＋30px下にずらす） */
@@ -1044,23 +1037,22 @@ img { max-width: 100%; display: block; }
 
 
 /* ===========================================
-   9-A. レスポンシブ：タブレット（画面幅 900px 以下）
-   ナビをフルスクリーンオーバーレイに変更し、
-   グリッドのカラム数を減らす。
+  レスポンシブ：タブレット（画面幅 900px 以下）
    =========================================== */
 @media (max-width: 900px) {
 
   /* ナビゲーションをフルスクリーンオーバーレイに変更 */
+  /* ハンバーガーメニュー用 */
   .nav {
-    display: none;            /* デフォルトでは非表示 */
+    display: none;          /* デフォルトでは非表示 */
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    height: 100vh;            /* 画面全体を覆う */
+    height: 100vh;          /* 画面全体を覆う */
     background: rgba(43, 43, 43, .98);
     backdrop-filter: blur(16px);
-    flex-direction: column;   /* リンクを縦並びに */
+    flex-direction: column; /* メニューリンクを縦並び */
     align-items: center;
     justify-content: center;
     gap: 28px;
@@ -1095,8 +1087,8 @@ img { max-width: 100%; display: block; }
   /* Achievements：4列 → 2列 */
   .achievements-grid { grid-template-columns: repeat(2, 1fr); }
 
-  /* Testimonials：3列 → 1列 */
-  .testimonials-grid { grid-template-columns: 1fr; }
+  /* voice：3列 → 1列 */
+  .voice-grid { grid-template-columns: 1fr; }
 
   /* Pricing：3列 → 1列 */
   .pricing-grid { grid-template-columns: 1fr; }
@@ -1107,8 +1099,7 @@ img { max-width: 100%; display: block; }
 
 
 /* ===========================================
-   9-B. レスポンシブ：スマホ（画面幅 640px 以下）
-   さらにレイアウトを簡素化し、タッチ操作に最適化。
+   レスポンシブ：スマホ（画面幅 640px 以下）
    =========================================== */
 @media (max-width: 640px) {
 
